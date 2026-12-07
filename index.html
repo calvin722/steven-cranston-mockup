@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steven Cranston · Tlingit Formline Art</title>
+<meta name="claude:search" content="A mockup of an artist portfolio and shop site for Northwest Coast formline paintings, skate decks and prints. Visitors browse original paintings with thumbnail galleries, a row of hand painted skate decks, a print grid, studio photos and news. Dark, modern layout framed by animated totem-pole borders built from the artist's own hand painted skate deck designs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c0c0c; --panel:#151515; --line:#262626; --ink:#f2f0ec; --mute:#a3a09b;
+  --red:#ce262b; --blue:#1fa0cd;
+  --pole:clamp(56px, 8vw, 120px);
+  --head:"Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body:"Inter", "Helvetica Neue", Arial, sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+
+/* ---------- totem poles: Steven's skate deck art, stacked ---------- */
+.pole{position:fixed;top:0;bottom:0;width:var(--pole);z-index:5;
+  background-color:#0c0c0c;background-repeat:repeat-y;background-size:100% auto;will-change:background-position}
+.pole.left{left:0;background-image:url(img/totem-left.jpg);border-right:1px solid #000;animation:poleUp var(--dur,30s) linear infinite}
+.pole.right{right:0;background-image:url(img/totem-right.jpg);border-left:1px solid #000;animation:poleDown var(--dur,30s) linear infinite}
+@keyframes poleUp{from{background-position:0 0}to{background-position:0 calc(-1 * var(--tileH))}}
+@keyframes poleDown{from{background-position:0 0}to{background-position:0 var(--tileH)}}
+.pole::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg, rgba(0,0,0,.35), transparent 30%, transparent 70%, rgba(0,0,0,.35))}
+
+/* ---------- layout ---------- */
+.page{margin:0 var(--pole)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,3vw,40px)}
+section{padding:clamp(56px,7vw,96px) 0;border-top:1px solid var(--line)}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(12,12,12,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;height:72px}
+.brand{font:800 20px/1 var(--head);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.brand span{color:var(--red)}
+nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+nav a{font:500 14px/1 var(--body);text-decoration:none;color:var(--mute);padding:10px 14px;border-radius:999px;transition:color .2s,background .2s}
+nav a:hover{color:var(--ink);background:#1d1d1d}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 24px;border-radius:999px;
+  font:600 15px/1 var(--body);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.solid{background:var(--red);color:#fff}
+.btn.solid:hover{background:#e0363b}
+.btn.ghost{border-color:#3a3a3a;color:var(--ink);background:transparent}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn:focus-visible,nav a:focus-visible,.thumbs button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+/* type */
+h1,h2,h3{font-family:var(--head);margin:0;line-height:1.02;text-wrap:balance}
+.eyebrow{font:600 13px/1 var(--body);color:var(--blue);margin:0 0 14px}
+h2{font-size:clamp(32px,4.4vw,52px);font-weight:800;letter-spacing:-.01em;text-transform:uppercase}
+.sechead{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:40px;flex-wrap:wrap}
+.sechead p{margin:0;color:var(--mute);max-width:46ch}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,4vw,60px);align-items:center;padding:clamp(40px,6vw,84px) clamp(18px,3vw,40px)}
+.hero h1{font-size:clamp(44px,5.6vw,84px);font-weight:800;text-transform:uppercase;letter-spacing:-.02em;line-height:.9}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p.lead{font-size:18px;color:var(--mute);max-width:40ch;margin:22px 0 30px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero figure{margin:0;background:var(--panel);border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.hero figure img{width:100%;height:auto;cursor:zoom-in}
+.hero figcaption{display:flex;justify-content:space-between;gap:12px;padding:14px 18px;font-size:14px;color:var(--mute)}
+
+/* original features */
+.feat{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:48px 0;border-bottom:1px solid var(--line)}
+.feat:last-child{border-bottom:0}
+.gallery .main{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.gallery .main img{width:100%;height:auto;cursor:zoom-in}
+.thumbs{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.thumbs button{width:84px;height:64px;padding:0;border-radius:10px;overflow:hidden;border:2px solid transparent;background:var(--panel);cursor:pointer;opacity:.6;transition:opacity .2s,border-color .2s}
+.thumbs button.on,.thumbs button:hover{opacity:1;border-color:var(--ink)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.info h3{font-size:clamp(26px,2.8vw,34px);font-weight:700;margin-bottom:16px}
+.info p{color:var(--mute);margin:0 0 22px;max-width:44ch}
+.specs{margin:0 0 26px;padding:0;list-style:none;border-top:1px solid var(--line)}
+.specs li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.specs li span:first-child{color:var(--mute)}
+.specs li.price span:last-child{font:700 20px/1 var(--head);white-space:nowrap}
+.info .actions{display:flex;gap:10px;flex-wrap:wrap}
+
+/* ---------- decks (unchanged from v1) ---------- */
+.starfield{
+  background-color:#000;
+  background-image:
+    radial-gradient(1.4px 1.4px at 12% 18%, #fff 99%, transparent),
+    radial-gradient(1px 1px at 33% 72%, #fff 99%, transparent),
+    radial-gradient(1.8px 1.8px at 58% 36%, #fff 99%, transparent),
+    radial-gradient(1px 1px at 81% 64%, #fff 99%, transparent),
+    radial-gradient(1.2px 1.2px at 90% 12%, #fff 99%, transparent),
+    radial-gradient(1px 1px at 45% 90%, #fff 99%, transparent),
+    radial-gradient(1.6px 1.6px at 7% 55%, #fff 99%, transparent),
+    radial-gradient(1px 1px at 68% 85%, #fff 99%, transparent);
+  background-size:140px 140px;
+}
+.decks{display:flex;gap:14px;justify-content:center;align-items:flex-end;padding:26px 14px 20px;overflow-x:auto;border-radius:16px}
+.deck{flex:0 0 auto;width:118px;text-align:center}
+.deck .img{height:360px;border-radius:60px;overflow:hidden;border:4px solid #000;box-shadow:0 0 0 3px #fff, 6px 6px 0 3px #000;
+  transition:transform .35s cubic-bezier(.3,1.6,.5,1);background:#222}
+.deck .img img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.35);cursor:zoom-in}
+.deck:hover .img{animation:wiggle .7s ease-in-out infinite}
+.deck:nth-child(2n):hover .img{animation-name:wiggle2}
+@keyframes wiggle{0%,100%{transform:translateY(-14px) rotate(-8deg)}50%{transform:translateY(-18px) rotate(4deg)}}
+@keyframes wiggle2{0%,100%{transform:translateY(-14px) rotate(8deg)}50%{transform:translateY(-18px) rotate(-4deg)}}
+.deck p{margin:12px 0 0;font:600 13px/1.15 var(--body);text-transform:uppercase;letter-spacing:.03em}
+.deck p.pr{margin-top:4px;color:var(--mute);font-weight:500}
+
+/* prints */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .2s,transform .2s}
+.card:hover{border-color:#444;transform:translateY(-3px)}
+.card .ph{background:#ecebe8;aspect-ratio:4/5;padding:14px}
+.card .ph img{width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+.card .tx{padding:14px 16px 16px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.card b{font:600 15px/1.3 var(--body)}
+.card span{color:var(--mute);font-size:14px;white-space:nowrap}
+
+/* studio */
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.strip img{height:min(340px,52vw);width:auto;border-radius:14px;scroll-snap-align:start;flex:none;cursor:zoom-in}
+
+/* news */
+.news{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.news article{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.news img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.news .tx{padding:18px}
+.news .tag{font:600 12px/1 var(--body);color:var(--blue);margin-bottom:10px}
+.news h3{font-size:20px;font-weight:700}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,4vw,60px);align-items:center}
+.about img{border-radius:16px;width:100%}
+.about p{color:var(--mute);font-size:18px;max-width:52ch}
+.note{font-size:13px!important;color:#6f6c68!important}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+form{display:grid;gap:12px}
+input,textarea{font:16px var(--body);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;width:100%}
+input:focus,textarea:focus{outline:none;border-color:var(--blue)}
+textarea{min-height:130px;resize:vertical}
+#sent{color:var(--blue);min-height:1.5em;margin:0}
+
+footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* lightbox */
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out;padding:4vw}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:100%;border-radius:8px}
+
+@media (max-width:900px){
+  .hero,.feat,.about,.contact{grid-template-columns:minmax(0,1fr)}
+  .news{grid-template-columns:minmax(0,1fr)}
+  nav a{padding:8px 10px;font-size:13px}
+}
+@media (max-width:640px){
+  :root{--pole:34px}
+  nav{display:none}
+}
+@media (prefers-reduced-motion:reduce){ .pole{animation:none!important} html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+<div class="pole left" aria-hidden="true"></div>
+<div class="pole right" aria-hidden="true"></div>
+
+<div class="page">
+<header><div class="wrap">
+  <a class="brand" href="#top">Steven <span>Cranston</span></a>
+  <nav>
+    <a href="#originals">Originals</a><a href="#decks">Skate Decks</a><a href="#prints">Prints</a>
+    <a href="#studio">Studio</a><a href="#news">News</a><a href="#about">About</a><a href="#contact">Contact</a>
+  </nav>
+</div></header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <p class="eyebrow">Tlingit formline artist</p>
+      <h1>Steven<br><em>Cranston</em></h1>
+      <p class="lead">Original formline paintings on wood panel, hand pulled serigraphs, archival prints and hand painted skate decks.</p>
+      <div class="ctas"><a class="btn solid" href="#originals">View originals</a><a class="btn ghost" href="#prints">Shop prints</a></div>
+    </div>
+    <figure>
+      <img src="img/art/abstract-19-acrylic-on-wood-panel-36x48.jpg" alt="Abstract #19, acrylic on wood panel" data-zoom>
+      <figcaption><span>Abstract #19 · Acrylic on birch panel · 36×48 in</span><span>$1,000</span></figcaption>
+    </figure>
+  </div>
+
+  <section id="originals"><div class="wrap">
+    <div class="sechead"><div><p class="eyebrow">One of one</p><h2>Original paintings</h2></div><p>Acrylic on wood panel and canvas. Every piece is painted by hand in the studio.</p></div>
+    <div id="features"></div>
+  </div></section>
+
+  <section id="decks"><div class="wrap">
+    <div class="sechead"><div><p class="eyebrow">7 ply maple · 8.25"</p><h2>Hand painted decks</h2></div><p>Acrylic on 7 ply maple skateboard decks. Ride it or hang it.</p></div>
+    <div class="starfield decks" id="deckrow"></div>
+  </div></section>
+
+  <section id="prints"><div class="wrap">
+    <div class="sechead"><div><p class="eyebrow">Editions</p><h2>Prints &amp; serigraphs</h2></div><p>Archival inkjet prints on heavy matte paper and limited edition serigraphs printed in the studio.</p></div>
+    <div class="grid" id="wall"></div>
+  </div></section>
+
+  <section id="studio"><div class="wrap">
+    <div class="sechead"><div><p class="eyebrow">Process</p><h2>In the studio</h2></div><p>Carving, painting and screen printing.</p></div>
+    <div class="strip" id="film"></div>
+  </div></section>
+
+  <section id="news"><div class="wrap">
+    <div class="sechead"><div><p class="eyebrow">Shows &amp; events</p><h2>News</h2></div></div>
+    <div class="news">
+      <article><img src="img/site/news-sac-open-studios.jpg" alt="" loading="lazy"><div class="tx"><div class="tag">Open studio</div><h3>Sac Open Studios 2026</h3></div></article>
+      <article><img src="img/site/news-old-stories-new-lines.jpg" alt="" loading="lazy"><div class="tx"><div class="tag">Gallery show</div><h3>"Old Stories, New Lines" at Art on Center</h3></div></article>
+      <article><img src="img/art/formline-eagle-front-view.jpg" alt="" loading="lazy"><div class="tx"><div class="tag">Auction</div><h3>Crocker Art Museum 2026 Silent Auction</h3></div></article>
+    </div>
+  </div></section>
+
+  <section id="about"><div class="wrap about">
+    <img src="img/site/headshot.jpg" alt="Steven Cranston" loading="lazy">
+    <div>
+      <p class="eyebrow">About</p>
+      <h2>The artist</h2>
+      <p>Steven Cranston is a Tlingit artist working in Northwest Coast formline. His work spans original paintings on wood panel and canvas, carving, hand pulled serigraphs and hand painted skate decks.</p>
+      <p class="note">Sample bio. Replace with Steven's own statement.</p>
+    </div>
+  </div></section>
+
+  <section id="contact"><div class="wrap contact">
+    <div>
+      <p class="eyebrow">Get in touch</p>
+      <h2>Contact</h2>
+      <p style="color:var(--mute);max-width:42ch">Commissions, purchases, shows and studio visits. Send a note and Steven will get back to you.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><a class="btn ghost" href="#">Instagram</a><a class="btn ghost" href="#">Join mailing list</a></div>
+    </div>
+    <form id="cf">
+      <input name="n" placeholder="Name" aria-label="Name">
+      <input name="e" type="email" placeholder="Email" aria-label="Email">
+      <textarea name="m" placeholder="Message" aria-label="Message"></textarea>
+      <div><button class="btn solid" type="submit">Send message</button></div>
+      <p id="sent"></p>
+    </form>
+  </div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Steven Cranston · Cranston Art</span><span>Mockup v3</span></div></footer>
+</div>
+
+<div id="lb"><img alt=""></div>
+
+<script>
+{
+const I = n => 'img/art/' + n + '.jpg';
+const money = n => '$' + n.toLocaleString('en-US');
+const FEATURES = [
+  {t:'Formline Eagle – Front View', imgs:['formline-eagle-front-view','formline-eagle-front-view-2'], price:2770,
+   d:'Part of a series experimenting with wood backgrounds and textures, with a focus on the symmetry of the design.', medium:'Acrylic on wood panel'},
+  {t:'Formline Raven', imgs:['formline-raven-wood-panel','formline-raven-wood-panel-2','formline-raven-wood-panel-3'], price:1500,
+   d:'Part of a series experimenting with wood backgrounds and textures, with a focus on the symmetry of the design.', medium:'Acrylic on wood panel'},
+  {t:'Abstract #19', imgs:['abstract-19-acrylic-on-wood-panel-36x48','abstract-19-acrylic-on-wood-panel-36x48-2'], price:1000,
+   d:'Formline abstract original. Also available as a limited edition serigraph.', medium:'Acrylic on birch panel', size:'36 × 48 in'},
+  {t:'Mystery Chest', imgs:['bentwood-box-front-acrylic-on-wood-panel-36x24','bentwood-box-front-acrylic-on-wood-panel-36x24-2','bentwood-box-front-acrylic-on-wood-panel-36x24-3'], price:800,
+   d:'Original formline piece.', medium:'Acrylic on wood panel', size:'36 × 24 in'},
+  {t:'Formline Salmon', imgs:['formline-salmon-wood-panel','formline-salmon-wood-panel-2','formline-salmon-wood-panel-3','formline-salmon-wood-panel-5'], price:1500,
+   d:'Part of a series experimenting with wood backgrounds and textures, with a focus on the symmetry of the design.', medium:'Acrylic on wood panel'},
+  {t:'Killer Whale', imgs:['killer-whale-acrylic-on-wood-panel-24x36','killer-whale-acrylic-on-wood-panel-24x36-2'], price:600,
+   d:'Original formline piece. Also available as a print.', medium:'Acrylic on wood panel', size:'24 × 36 in'},
+  {t:'Thunderbird', imgs:['thunderbird-acrylic-on-wood-panel','thunderbird-acrylic-on-wood-panel-2','thunderbird-acrylic-on-wood-panel-3','thunderbird-acrylic-on-wood-panel-6'], price:500,
+   d:'Original formline piece.', medium:'Acrylic on wood panel', size:'36 × 48 × 1.5 in'},
+  {t:'Formline Abstract #8', imgs:['formline-abstract-8','formline-abstract-8-2','formline-abstract-8-3'], price:400,
+   d:'From a series using bold, thick formline with oversaturated colors for a graphic effect.', medium:'Acrylic on canvas'},
+];
+const DECKS = [
+  ['hand-painted-skateboard-deck-frog','Frog',300],
+  ['hand-painted-skateboard-deck-killer-whale','Killer Whale',300],
+  ['hand-painted-skateboard-deck-eagle-front','Eagle Front',300],
+  ['hand-painted-skateboard-deck-abstract-4','Abstract #4',300],
+  ['hand-painted-skateboard-deck-abstract-1','Abstract #1',500],
+  ['hand-painted-skateboard-deck-abstract-2','Abstract #2',200],
+  ['hand-painted-skateboard-deck-abstract-3','Abstract #3',200],
+];
+const WALL = [
+  ['gossiping-frog-archival-print-2','Gossiping Frog',75],
+  ['spirit-box-archival-print-2','Spirit Box',75],
+  ['red-wolf-formline-print','Red Wolf',75],
+  ['raven-steals-the-sun-formline-print-2','Raven Steals the Sun',75],
+  ['killer-whale-formline-print-2','Killer Whale',75],
+  ['frog-2','Formline Frog',75],
+  ['transforming-eagle-2','Transforming Eagle',75],
+  ['abstract-19-sun-formline-print-2','Abstract 19',75],
+  ['abstract-19-limited-edition-3-color-serigraph','Abstract #19 · 3 color serigraph',200],
+  ['abstract-19-limited-edition-serigraph','Abstract #19 · silver serigraph',75],
+  ['killer-whale-limited-edition-serigraph','Killer Whale serigraph',75],
+  ['limited-edition-bear-print','Bear serigraph',75],
+];
+const FILM = ['site/slide-carving','site/slide-painting','site/slide-printing','site/slide-2','site/slide-3'];
+
+document.getElementById('features').innerHTML = FEATURES.map(f=>`
+  <article class="feat">
+    <div class="gallery">
+      <div class="main"><img src="${I(f.imgs[0])}" alt="${f.t}" data-zoom loading="lazy"></div>
+      ${f.imgs.length>1?`<div class="thumbs">${f.imgs.map((n,j)=>`<button type="button" class="${j?'':'on'}" data-src="${I(n)}" aria-label="${f.t}, view ${j+1}"><img src="${I(n)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}
+    </div>
+    <div class="info">
+      <h3>${f.t}</h3>
+      <p>${f.d}</p>
+      <ul class="specs">
+        <li><span>Medium</span><span>${f.medium}</span></li>
+        ${f.size?`<li><span>Size</span><span>${f.size}</span></li>`:''}
+        <li class="price"><span>Price</span><span>${money(f.price)}</span></li>
+      </ul>
+      <div class="actions"><a class="btn solid" href="#">Purchase</a><a class="btn ghost" href="#contact">Inquire</a></div>
+    </div>
+  </article>`).join('');
+
+document.getElementById('deckrow').innerHTML = DECKS.map(([h,t,p])=>
+  `<div class="deck"><div class="img"><img src="${I(h)}" alt="${t} deck" data-zoom loading="lazy"></div><p>${t}</p><p class="pr">${money(p)}</p></div>`).join('');
+document.getElementById('wall').innerHTML = WALL.map(([h,t,p])=>
+  `<div class="card"><div class="ph"><img src="${I(h)}" alt="${t}" data-zoom loading="lazy"></div><div class="tx"><b>${t}</b><span>${money(p)}</span></div></div>`).join('');
+document.getElementById('film').innerHTML = FILM.map(n=>`<img src="img/${n}.jpg" alt="Studio photo" data-zoom loading="lazy">`).join('');
+
+const lb=document.getElementById('lb');
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.thumbs button');
+  if(b){const g=b.closest('.gallery');g.querySelector('.main img').src=b.dataset.src;
+    g.querySelectorAll('.thumbs button').forEach(x=>x.classList.toggle('on',x===b));return;}
+  const z=e.target.closest('[data-zoom]');
+  if(z){lb.querySelector('img').src=z.src;lb.classList.add('on');}
+});
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+
+document.getElementById('cf').addEventListener('submit',e=>{e.preventDefault();document.getElementById('sent').textContent='This is a mockup, so messages are not sent yet.';});
+
+/* totem poles: tile is 240×4874, stacked skate deck art */
+const L=document.querySelector('.pole.left'),R=document.querySelector('.pole.right');
+function sizePoles(){const w=L.clientWidth,h=w*4874/240;[L,R].forEach(p=>{p.style.setProperty('--tileH',h+'px');p.style.setProperty('--dur',(h/30)+'s');});}
+sizePoles();addEventListener('resize',sizePoles);
+}
+</script>
+</body>
+</html>
